@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>GrowwFloww</title>
+    <style>
+      /* Critical first-paint placement for the portaled mobile nav. */
+      @media (max-width: 1023px) {
+        .gf-bottom-nav {
+          position: fixed;
+          left: 50%;
+          bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+          z-index: 120;
+          transform: translateX(-50%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

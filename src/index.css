@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #5945E8;
+  --bg: #F7F7FF;
+  --card: #FFFFFF;
+  --light-purple: #F0EDFF;
+  --text: #171747;
+  --text-secondary: #777792;
+  --study: #3478F6;
+  --work: #FF923E;
+  --personal: #20BDBB;
+  --completed: #16A879;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font: inherit;
+}
+
+input, select {
+  font: inherit;
+}
+
+/* Slider styling */
+.task-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.task-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #5945E8;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(23, 23, 71, 0.25);
+  cursor: pointer;
+}
+
+.task-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #5945E8;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(23, 23, 71, 0.25);
+  cursor: pointer;
+}

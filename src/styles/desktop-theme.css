@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Desktop dark theme — opt-in only.
+
+   Every rule below is gated behind `.gf-desktop-shell.dark` (or the html
+   `data-theme="dark"` attribute for the page background). With light mode
+   selected, none of these declarations apply, so the original desktop
+   layout, spacing, typography and colors remain exactly as they were.
+   ========================================================================== */
+
+:root[data-theme="dark"] body {
+  background-color: #0e0d1c;
+}
+
+.gf-desktop-shell.dark {
+  --gf-slider-track: #3a3656;
+  color: #f4f3ff;
+}
+
+/* Smooth opt-in transition without overriding width/opacity animations. */
+.gf-desktop-shell.dark *:not([class~="transition-all"]) {
+  transition-property: background-color, color, border-color, fill, stroke, stop-color;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+}
+
+/* Surfaces */
+.gf-desktop-shell.dark [class~="bg-white"],
+.gf-desktop-shell.dark [class~="bg-white/90"],
+.gf-desktop-shell.dark [class~="bg-[#FAFAFF]"],
+.gf-desktop-shell.dark [class~="bg-[#FBFBFF]"] {
+  background-color: #1c1a30 !important;
+}
+
+.gf-desktop-shell.dark [class~="bg-[#F7F7FF]"],
+.gf-desktop-shell.dark [class~="bg-[#F0F0F6]"],
+.gf-desktop-shell.dark [class~="bg-[#F0EDFF]"],
+.gf-desktop-shell.dark [class~="bg-[#ECECF5]"] {
+  background-color: #242142 !important;
+}
+
+.gf-desktop-shell.dark [class~="bg-[#F3FBF8]"] {
+  background-color: rgba(22, 168, 121, 0.12) !important;
+}
+
+.gf-desktop-shell.dark [class~="bg-[#FFF6ED]"] {
+  background-color: rgba(255, 146, 62, 0.16) !important;
+}
+
+.gf-desktop-shell.dark [class~="bg-[#171747]/25"] {
+  background-color: rgba(0, 0, 0, 0.55) !important;
+}
+
+.gf-desktop-shell.dark [class~="bg-[#CFCFDC]"] {
+  background-color: #6a6885 !important;
+}
+
+/* The desktop header uses an inline translucent background. */
+.gf-desktop-shell.dark header[style] {
+  background: rgba(16, 15, 32, 0.82) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Text */
+.gf-desktop-shell.dark [class~="text-[#171747]"],
+.gf-desktop-shell.dark [class~="fill-[#171747]"] {
+  color: #f4f3ff !important;
+  fill: #f4f3ff !important;
+}
+
+.gf-desktop-shell.dark [class~="text-[#5F5F7A]"],
+.gf-desktop-shell.dark [class~="text-[#777792]"],
+.gf-desktop-shell.dark [class~="fill-[#777792]"] {
+  color: #bcb9d6 !important;
+  fill: #bcb9d6 !important;
+}
+
+.gf-desktop-shell.dark [class~="text-[#8A8AA0]"],
+.gf-desktop-shell.dark [class~="text-[#9A9AB0]"],
+.gf-desktop-shell.dark [class~="text-[#A0A0B5]"],
+.gf-desktop-shell.dark [class~="text-[#D7D7E2]"] {
+  color: #9290ad !important;
+}
+
+.gf-desktop-shell.dark [class~="text-[#5945E8]"] {
+  color: #b6a8ff !important;
+}
+
+.gf-desktop-shell.dark [class~="text-[#16A879]"] {
+  color: #4fd1a5 !important;
+}
+
+.gf-desktop-shell.dark [class~="text-[#D95454]"] {
+  color: #ff8a8a !important;
+}
+
+/* Borders */
+.gf-desktop-shell.dark [class~="border-[#EAEAF2]"],
+.gf-desktop-shell.dark [class~="border-[#EAEAF2]/80"],
+.gf-desktop-shell.dark [class~="border-[#F0F0F6]"],
+.gf-desktop-shell.dark [class~="border-[#ECECF5]"],
+.gf-desktop-shell.dark [class~="border-[#ECECF3]"],
+.gf-desktop-shell.dark [class~="border-[#DCDCE8]"],
+.gf-desktop-shell.dark [class~="border-[#DCDCF0]"],
+.gf-desktop-shell.dark [class~="border-[#EFEFF6]"] {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.gf-desktop-shell.dark [class~="border-[#CFEADF]"] {
+  border-color: rgba(22, 168, 121, 0.3) !important;
+}
+
+.gf-desktop-shell.dark [class~="border-[#DDD7FF]"],
+.gf-desktop-shell.dark [class~="border-[#DCD7FF]"] {
+  border-color: rgba(182, 168, 255, 0.35) !important;
+}
+
+/* SVG progress rings */
+.gf-desktop-shell.dark svg circle[stroke="#EEF0F6"] {
+  stroke: #3a3656 !important;
+}
+
+.gf-desktop-shell.dark svg stop:first-child {
+  stop-color: #2a2748 !important;
+}
+
+.gf-desktop-shell.dark svg stop:last-child {
+  stop-color: #1f1d38 !important;
+}
+
+/* Slider track (the component exposes a var with a light-mode fallback). */
+.gf-desktop-shell.dark .task-slider::-webkit-slider-thumb,
+.gf-desktop-shell.dark .task-slider::-moz-range-thumb {
+  border-color: #f4f3ff !important;
+}
+
+.gf-desktop-shell.dark [class~="divide-[#F0F0F6]"] > * + * {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Subtle desktop page + theme transitions */
+.gf-desktop-page {
+  animation: gf-desktop-page-in 0.3s ease both;
+}
+
+@keyframes gf-desktop-page-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gf-desktop-page,
+  .gf-desktop-theme-toggle svg {
+    animation: none;
+    transition: none !important;
+  }
+}
+
+/* Toggle button icon animation */
+.gf-desktop-theme-toggle svg {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.gf-desktop-theme-toggle:hover svg {
+  transform: rotate(-12deg) scale(1.08);
+}
